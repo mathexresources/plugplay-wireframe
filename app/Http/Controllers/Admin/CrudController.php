@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Support\RemoteImage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Small declarative CRUD for the admin. Each child describes its fields; views admin.crud.* render them.
@@ -86,7 +88,7 @@ abstract class CrudController extends Controller
         foreach ($fields as $f) {
             $type = $f['type'] ?? 'text';
             $rule = $f['rules'] ?? 'nullable';
-            if ($type === 'image') $rule = 'nullable|image|max:5120';
+            if ($type === 'image') { $rule = 'nullable|image|max:5120'; $rules[$f['name'].'_url'] = 'nullable|url:http,https|max:2048'; }
             if ($type === 'checkbox') continue;
             if ($type === 'multiselect') { $rules[$f['name']] = 'nullable|array'; continue; }
             if ($type === 'steps') { $rules[$f['name']] = 'required|array|min:1'; $rules[$f['name'].'.*.title'] = 'required|string|max:160'; $rules[$f['name'].'.*.body'] = 'nullable|string|max:3000'; continue; }
@@ -108,6 +110,11 @@ abstract class CrudController extends Controller
                 if ($request->hasFile($name)) {
                     if ($item->$name) Storage::disk('public')->delete($item->$name);
                     $item->$name = $request->file($name)->store($f['dir'] ?? 'uploads', 'public');
+                } elseif ($request->filled($name.'_url')) {
+                    $path = RemoteImage::download($request->input($name.'_url'), $f['dir'] ?? 'uploads');
+                    if (! $path) throw ValidationException::withMessages([$name.'_url' => 'Obrázek z této adresy se nepodařilo stáhnout (musí to být veřejný obrázek JPG, PNG, WebP nebo GIF do 5 MB).']);
+                    if ($item->$name) Storage::disk('public')->delete($item->$name);
+                    $item->$name = $path;
                 }
                 continue;
             }

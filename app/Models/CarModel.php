@@ -2,11 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Storage;
+
 class CarModel extends Base
 {
     public function products() { return $this->belongsToMany(Product::class); }
     public function bundles() { return $this->hasMany(Bundle::class); }
     public function guides() { return $this->hasMany(Guide::class); }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? Storage::url($this->image) : null;
+    }
 
     public function getFullNameAttribute(): string
     {

@@ -54,8 +54,8 @@
       <div class="pp-blueprint">@include('partials.car-svg')
         <span class="pp-hot" style="left:42%;top:32%"><span class="dot"><i class="bi bi-usb-c"></i></span><span class="label">USB-C místo zapalovače</span></span>
         <span class="pp-hot" style="left:57%;top:58%"><span class="dot"><i class="bi bi-bluetooth"></i></span><span class="label">Bluetooth v originálním rádiu</span></span>
-        <span class="pp-hot" style="left:88%;top:70%"><span class="dot"><i class="bi bi-lightbulb"></i></span><span class="label">LED bez chybových hlášek</span></span>
-        <span class="pp-hot" style="left:14%;top:66%"><span class="dot"><i class="bi bi-p-square"></i></span><span class="label">Parkovací senzory</span></span>
+        <span class="pp-hot" style="left:80%;top:70%"><span class="dot"><i class="bi bi-lightbulb"></i></span><span class="label">LED bez chybových hlášek</span></span>
+        <span class="pp-hot" style="left:18%;top:66%"><span class="dot"><i class="bi bi-p-square"></i></span><span class="label">Parkovací senzory</span></span>
       </div>
     </div>
   </div>
@@ -66,7 +66,7 @@
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
     @foreach ($popular as $m)
       <div class="col"><a href="{{ route('car.show', $m->slug) }}" class="pp-box d-block p-2 text-center text-reset text-decoration-none h-100">
-        <div class="pp-img mb-2 sm" style="aspect-ratio:16/9"><i class="bi bi-car-front"></i></div>
+        <div class="pp-img mb-2 sm" style="aspect-ratio:16/9">@if ($m->image_url)<img src="{{ $m->image_url }}" alt="{{ $m->full_name }}" loading="lazy">@else<i class="bi bi-car-front"></i>@endif</div>
         <b>{{ $m->full_name }}</b><div class="small text-secondary">{{ $m->upgrade_count }} {{ plural($m->upgrade_count, 'upgrade', 'upgrady', 'upgradů') }}</div></a></div>
     @endforeach
     <div class="col"><a href="{{ route('catalog') }}" class="pp-box d-flex flex-column justify-content-center h-100 p-2 text-center text-reset text-decoration-none"><i class="bi bi-plus-circle fs-3"></i><b>Jiné auto</b><div class="small text-secondary">univerzální produkty</div></a></div>

@@ -1,4 +1,4 @@
-/* PlugPlay.cz – vrstva nad Bootstrapem 5, vychází z wireframu (tvrdé stíny, ručně psané nadpisy, modrá „cesta“). */
+/* PlugPlay.cz – vrstva nad Bootstrapem 5, vychází z wireframu (tvrdé stíny, výrazné nadpisy, modrá „cesta“). */
 :root {
   --pp-ink: #14171c;
   --pp-line: #c9ced6;
@@ -14,8 +14,8 @@
   --bs-link-color-rgb: 31, 111, 235;
 }
 body { background: #f7f8fa; }
-h1, h2, h3, .display-5, .display-6, .pp-hand { font-family: "Kalam", cursive; font-weight: 700; }
-.pp-hand { font-weight: 400; }
+h1, h2, h3, .display-5, .display-6 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+.pp-hand { font-family: "Inter", system-ui, sans-serif; font-style: italic; font-weight: 600; }
 
 /* school project ribbon */
 .pp-school { background: var(--pp-accent-2); color: #3b2a00; font-size: .85rem; }
@@ -34,7 +34,7 @@ h1, h2, h3, .display-5, .display-6, .pp-hand { font-family: "Kalam", cursive; fo
 a.pp-box:hover, a.pp-card:hover { border-color: var(--pp-accent); }
 
 /* header */
-.pp-logo { font-family: "Kalam", cursive; font-weight: 700; font-size: 1.6rem; color: var(--pp-ink); text-decoration: none; }
+.pp-logo { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--pp-ink); text-decoration: none; }
 .pp-logo b { color: var(--pp-accent); }
 .pp-car-pill { border: 2px solid var(--pp-ink); border-radius: 999px; padding: .3rem .9rem; background: #fff; display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: inherit; }
 

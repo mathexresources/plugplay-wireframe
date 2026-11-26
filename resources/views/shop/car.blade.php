@@ -6,9 +6,14 @@
 @section('content')
 <div class="container py-4">
   <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-    <div>
+    <div class="d-flex align-items-center gap-3">
+      @if ($garageCar?->photo_url || $model->image_url)
+        <div class="pp-img flex-shrink-0 border border-2 border-dark d-none d-sm-grid" style="width:150px;height:96px;min-height:0"><img src="{{ $garageCar?->photo_url ?? $model->image_url }}" alt="{{ $model->full_name }}"></div>
+      @endif
+      <div>
       <p class="text-uppercase small fw-bold text-secondary mb-1">Upgrady pro tvoje auto</p>
       <h1 class="mb-0">{{ $model->full_name }} <span class="text-secondary fs-4">{{ $model->years }}{{ session('car_body') ? ' · '.session('car_body') : '' }}</span></h1>
+      </div>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-3">
       <div class="small text-secondary"><i class="bi bi-check2-circle"></i> {{ $all->count() }} {{ plural($all->count(), 'ověřený upgrade', 'ověřené upgrady', 'ověřených upgradů') }} pro tento model</div>
