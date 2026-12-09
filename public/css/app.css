@@ -117,15 +117,13 @@ a.pp-chip:hover, button.pp-chip:hover { border-color: var(--pp-ink); }
 .pp-radio:has(input:checked) { border-color: var(--pp-accent); box-shadow: 0 0 0 3px rgba(31, 111, 235, .15), var(--pp-shadow); }
 
 /* ---------- home ---------- */
-.pp-hero { position: relative; overflow: hidden; color: #e8edf6;
-  background: radial-gradient(900px 500px at 85% 20%, rgba(31, 111, 235, .45), transparent 60%),
-              radial-gradient(700px 400px at 10% 110%, rgba(255, 183, 3, .16), transparent 60%), #0d1220; }
+.pp-hero { position: relative; overflow: hidden; color: #e8edf6; background: #0d1220; }
 .pp-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 40px 40px;
   -webkit-mask-image: radial-gradient(80% 80% at 70% 40%, #000, transparent); mask-image: radial-gradient(80% 80% at 70% 40%, #000, transparent); }
 .pp-hero > .container { position: relative; }
 .pp-hero h1 { color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.04; letter-spacing: -0.035em; }
-.pp-hero h1 em { font-style: normal; background: linear-gradient(90deg, #6ea8ff, #b5d2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pp-hero h1 em { font-style: normal; color: #6ea8ff; }
 .pp-hero .lead { color: #b8c3d6; font-size: 1.15rem; }
 .pp-hero-badge { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid rgba(255, 183, 3, .45); background: rgba(255, 183, 3, .1); color: #ffd56b; border-radius: 999px; padding: .3rem .85rem; font-size: .85rem; }
 .pp-hero-badge a { color: #ffe39b; }

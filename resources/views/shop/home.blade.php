@@ -40,12 +40,7 @@
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-4 mt-4 pp-hero-stats">
-          <div><b>{{ $stats['products'] }}</b>produktů</div>
-          <div><b>{{ $stats['models'] }}</b>ověřených modelů</div>
-          <div><b>{{ $stats['guides'] }}</b>návodů s videem</div>
-          <div class="ms-sm-auto small align-self-end">Demo: <code class="text-warning">petr@example.cz / heslo123</code><br>admin: <code class="text-warning">admin@plugplay.cz / admin123</code></div>
-        </div>
+        <div class="small mt-3" style="color:#9fb0c9">Demo účty: <code class="text-warning">petr@example.cz / heslo123</code> · admin <code class="text-warning">admin@plugplay.cz / admin123</code></div>
       </div>
 
       <div class="col-lg-6 d-none d-sm-block">

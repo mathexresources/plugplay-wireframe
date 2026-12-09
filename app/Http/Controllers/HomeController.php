@@ -22,16 +22,11 @@ class HomeController extends Controller
             ->orderByRaw('image is null')->orderByDesc('sold_count')->take(3)->get();
         // products with a real photo for the hero and the collage
         $photos = Product::active()->whereNotNull('image')->with('category')->orderByDesc('sold_count')->take(7)->get();
-        $stats = [
-            'products' => Product::active()->count(),
-            'models' => $models->count(),
-            'guides' => \App\Models\Guide::where('is_published', true)->count(),
-        ];
 
         $carsJson = $models->groupBy('brand')->map(fn ($g) => $g->map(fn ($m) => [
             'id' => $m->id, 'label' => $m->name.($m->code ? " ({$m->code})" : ''), 'years' => $m->years, 'bodies' => $m->bodyTypeList(),
         ])->values());
 
-        return view('shop.home', compact('popular', 'showcases', 'featured', 'carsJson', 'photos', 'stats'));
+        return view('shop.home', compact('popular', 'showcases', 'featured', 'carsJson', 'photos'));
     }
 }
