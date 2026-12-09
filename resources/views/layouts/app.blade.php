@@ -8,14 +8,14 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
-  <link href="{{ asset('vendor/fonts/fonts.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('vendor/fonts/fonts.css') }}?v={{ filemtime(public_path('vendor/fonts/fonts.css')) }}" rel="stylesheet">
+  <link href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}" rel="stylesheet">
   @stack('head')
 </head>
 <body>
 <div class="pp-school text-center py-1 px-2"><i class="bi bi-mortarboard-fill"></i> <b>Školní projekt</b> – PlugPlay.cz není skutečný obchod, objednávky se nevyřizují a nic se neplatí.</div>
 
-<header class="bg-white border-bottom">
+<header class="pp-header border-bottom sticky-lg-top">
   <div class="container py-2 d-flex flex-wrap align-items-center gap-3">
     <a href="{{ route('home') }}" class="pp-logo" aria-label="PlugPlay.cz – úvodní stránka">Plug<b>Play</b>.cz</a>
     <div class="dropdown">

@@ -8,7 +8,7 @@
   <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
     <div class="d-flex align-items-center gap-3">
       @if ($garageCar?->photo_url || $model->image_url)
-        <div class="pp-img flex-shrink-0 border border-2 border-dark d-none d-sm-grid" style="width:150px;height:96px;min-height:0"><img src="{{ $garageCar?->photo_url ?? $model->image_url }}" alt="{{ $model->full_name }}"></div>
+        <div class="pp-img flex-shrink-0 border d-none d-sm-grid" style="width:150px;height:96px;min-height:0"><img src="{{ $garageCar?->photo_url ?? $model->image_url }}" alt="{{ $model->full_name }}"></div>
       @endif
       <div>
       <p class="text-uppercase small fw-bold text-secondary mb-1">Upgrady pro tvoje auto</p>
@@ -86,7 +86,14 @@
   @foreach ($bundles as $b)
     <div class="pp-card p-4 mb-4">
       <div class="row g-4 align-items-center">
-        <div class="col-md-3"><div class="pp-img" style="aspect-ratio:1"><i class="bi bi-box2-heart"></i></div></div>
+        <div class="col-md-3">
+          @php $bimgs = $b->products->filter(fn ($bp) => $bp->image_url)->take(4); @endphp
+          @if ($bimgs->count() >= 4)
+            <div class="pp-collage">@foreach ($bimgs->take(4) as $bp)<div class="pp-img" style="transform:none"><img src="{{ $bp->image_url }}" alt="{{ $bp->name }}" loading="lazy"></div>@endforeach</div>
+          @else
+            <div class="pp-img" style="aspect-ratio:1">@if ($bimgs->first())<img src="{{ $bimgs->first()->image_url }}" alt="" loading="lazy">@else<i class="bi bi-box2-heart"></i>@endif</div>
+          @endif
+        </div>
         <div class="col-md-6">
           <span class="badge text-bg-primary mb-2">Sada pro {{ $model->short_name }}</span>
           <h2 class="h3">{{ $b->name }}</h2>

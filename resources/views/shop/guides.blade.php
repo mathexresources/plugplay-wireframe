@@ -15,7 +15,7 @@
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
     @forelse ($guides as $g)
       <div class="col"><a href="{{ route('guides.show', $g->slug) }}" class="pp-box p-3 d-flex gap-3 h-100 text-reset text-decoration-none">
-        <div class="pp-img sm flex-shrink-0" style="width:96px;height:72px;min-height:0"><i class="bi {{ $g->video_minutes ? 'bi-play-circle' : 'bi-book' }}"></i></div>
+        <div class="pp-img sm flex-shrink-0" style="width:96px;height:72px;min-height:0">@if ($g->thumb_url)<img src="{{ $g->thumb_url }}" alt="" loading="lazy">@else<i class="bi {{ $g->video_minutes ? 'bi-play-circle' : 'bi-book' }}"></i>@endif</div>
         <div><b>{{ $g->title }}</b><div class="small text-secondary">{{ $g->step_count }} kroků{{ $g->video_minutes ? ' · video '.$g->video_minutes.' min' : '' }}</div>
           <div class="small text-secondary">{{ $g->carModel ? $g->carModel->full_name : 'Obecný návod' }}</div></div>
       </a></div>

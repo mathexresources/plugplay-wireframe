@@ -10,7 +10,7 @@
     @php $installed = $car->upgrades->where('installed', true)->count(); $pct = $car->total_upgrades ? round($installed / $car->total_upgrades * 100) : 0; @endphp
     <div class="pp-card p-0 overflow-hidden">
       <div class="row g-0">
-        <div class="col-md-4"><div class="pp-img h-100 rounded-0 border-end border-2" style="min-height:180px">@if ($car->photo_url ?? $car->carModel->image_url)<img src="{{ $car->photo_url ?? $car->carModel->image_url }}" alt="{{ $car->label }}">@else<i class="bi bi-car-front"></i>@endif</div></div>
+        <div class="col-md-4"><div class="pp-img h-100 rounded-0 border-end" style="min-height:180px">@if ($car->photo_url ?? $car->carModel->image_url)<img src="{{ $car->photo_url ?? $car->carModel->image_url }}" alt="{{ $car->label }}">@else<i class="bi bi-car-front"></i>@endif</div></div>
         <div class="col-md-8 p-4">
           <div class="d-flex flex-wrap justify-content-between gap-2">
             <div>

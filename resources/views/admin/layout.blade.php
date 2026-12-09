@@ -6,8 +6,8 @@
   <title>@yield('title', 'Administrace') | PlugPlay admin</title>
   <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
-  <link href="{{ asset('vendor/fonts/fonts.css') }}" rel="stylesheet">
-  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+  <link href="{{ asset('vendor/fonts/fonts.css') }}?v={{ filemtime(public_path('vendor/fonts/fonts.css')) }}" rel="stylesheet">
+  <link href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}" rel="stylesheet">
 </head>
 <body>
 @php
@@ -52,7 +52,7 @@
 </div>
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script>document.querySelectorAll('[data-confirm]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));</script>
-<script src="{{ asset('js/admin-images.js') }}"></script>
+<script src="{{ asset('js/admin-images.js') }}?v={{ filemtime(public_path('js/admin-images.js')) }}"></script>
 @stack('scripts')
 </body>
 </html>

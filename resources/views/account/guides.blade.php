@@ -10,7 +10,7 @@
   @forelse ($guides as $g)
     @php $pr = $progress->get($g->id); @endphp
     <div class="col"><a href="{{ route('guides.show', $g->slug) }}" class="pp-box p-3 d-flex gap-3 text-reset text-decoration-none h-100">
-      <div class="pp-img sm flex-shrink-0" style="width:96px;height:72px;min-height:0"><i class="bi {{ $g->video_minutes ? 'bi-play' : 'bi-book' }}"></i></div>
+      <div class="pp-img sm flex-shrink-0" style="width:96px;height:72px;min-height:0">@if ($g->thumb_url)<img src="{{ $g->thumb_url }}" alt="" loading="lazy">@else<i class="bi {{ $g->video_minutes ? 'bi-play' : 'bi-book' }}"></i>@endif</div>
       <div><b>{{ $g->title }}</b><div class="small text-secondary">{{ $g->step_count }} kroků{{ $g->video_minutes ? ' · video '.$g->video_minutes.' min' : '' }}</div>
         @if ($pr?->done)<span class="badge text-bg-success">Hotovo</span>@elseif ($pr)<span class="badge text-bg-light border">Krok {{ $pr->step }} z {{ $g->step_count }}</span>@else<span class="badge text-bg-light border">Nezačato</span>@endif</div>
     </a></div>

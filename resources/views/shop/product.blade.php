@@ -28,18 +28,18 @@
       @endphp
       <div id="pp-main-shot">
         @if ($shots->isNotEmpty())
-          <div class="pp-img mb-1 border border-2 border-dark" style="aspect-ratio:4/3"><img src="{{ $shots[0]['src'] }}" alt="{{ $shots[0]['caption'] }}"></div>
+          <div class="pp-img mb-1 border" style="aspect-ratio:4/3"><img src="{{ $shots[0]['src'] }}" alt="{{ $shots[0]['caption'] }}"></div>
         @else
-          @include('partials.img', ['p' => $product, 'class' => 'mb-1 border border-2 border-dark', 'style' => 'aspect-ratio:4/3'])
+          @include('partials.img', ['p' => $product, 'class' => 'mb-1 border', 'style' => 'aspect-ratio:4/3'])
         @endif
       </div>
       <div class="small text-secondary mb-2" id="pp-main-caption">@if ($shots->count() > 1){{ $shots[0]['caption'] }}@endif</div>
       @if ($shots->count() > 1)
         <div class="d-flex gap-2 flex-wrap" role="list" aria-label="Galerie">
           @foreach ($shots as $sh)
-            <button type="button" role="listitem" class="pp-img sm p-0 border {{ $loop->first ? 'border-dark border-2' : '' }} pp-thumb" style="width:84px;aspect-ratio:1;min-height:0"
+            <button type="button" role="listitem" class="pp-img sm p-0 border {{ $loop->first ? 'border-primary border-2' : '' }} pp-thumb" style="width:84px;aspect-ratio:1;min-height:0"
               data-src="{{ $sh['src'] }}" data-caption="{{ $sh['caption'] }}{{ $sh['ill'] ? ' (ilustrace)' : '' }}" aria-label="Zobrazit: {{ $sh['caption'] }}"
-              onclick="const m=document.querySelector('#pp-main-shot img');if(m){m.src=this.dataset.src;m.alt=this.dataset.caption}document.getElementById('pp-main-caption').textContent=this.dataset.caption;document.querySelectorAll('.pp-thumb').forEach(b=>b.classList.remove('border-dark','border-2'));this.classList.add('border-dark','border-2')">
+              onclick="const m=document.querySelector('#pp-main-shot img');if(m){m.src=this.dataset.src;m.alt=this.dataset.caption}document.getElementById('pp-main-caption').textContent=this.dataset.caption;document.querySelectorAll('.pp-thumb').forEach(b=>b.classList.remove('border-primary','border-2'));this.classList.add('border-primary','border-2')">
               <img src="{{ $sh['src'] }}" alt="" loading="lazy">
             </button>
           @endforeach
@@ -65,7 +65,7 @@
         </div>
 
         @if ($tour)
-          <div class="alert alert-primary border-2 d-flex gap-3 align-items-start mb-3">
+          <div class="alert alert-primary border-0 d-flex gap-3 align-items-start mb-3">
             <i class="bi bi-patch-check-fill fs-3"></i>
             <div><b>Pasuje do {{ $car->full_name }}{{ $car->years ? ', '.$car->years : '' }}</b><br><span class="small">{{ $product->is_universal ? 'Univerzální produkt – funguje v jakémkoli autě s palubní sítí 12 V.' : 'Vyzkoušeli jsme ho v tomto modelu. Kabeláž s konektorem je součástí balení.' }}</span></div>
           </div>
@@ -175,7 +175,7 @@
       @if ($guide)
         <div class="row g-4">
           @foreach (array_slice($guide->steps, 0, 3) as $i => $s)
-            <div class="col-md-4"><div class="pp-img mb-2 sm" style="aspect-ratio:16/10"><span class="fs-2 fw-bold text-primary">{{ $i + 1 }}</span></div><b>{{ $i + 1 }}. {{ $s['title'] }}</b><p class="small text-secondary mt-1 mb-0">{{ $s['body'] }}</p></div>
+            <div class="col-md-4"><div class="pp-img mb-2 sm" style="aspect-ratio:4/3">@if ($su = \App\Models\Guide::stepImageUrl($s))<img src="{{ $su }}" alt="" loading="lazy">@else<span class="fs-2 fw-bold text-primary">{{ $i + 1 }}</span>@endif</div><b>{{ $i + 1 }}. {{ $s['title'] }}</b><p class="small text-secondary mt-1 mb-0">{{ $s['body'] }}</p></div>
           @endforeach
         </div>
         <a href="{{ route('guides.show', $guide->slug) }}" class="btn btn-outline-dark mt-3"><i class="bi bi-book"></i> Celý návod ({{ $guide->step_count }} kroků{{ $guide->video_minutes ? ' a video' : '' }})</a>

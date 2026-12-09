@@ -19,7 +19,7 @@
     <div class="mb-4" id="video">@include('partials.video', ['id' => $guide->youtube_id, 'title' => $guide->video_title, 'url' => $guide->video_url])</div>
   @endif
   @if ($progress)
-    <div class="alert {{ $progress->done ? 'alert-success' : 'alert-primary' }} border-2">{{ $progress->done ? 'Tuhle montáž máš hotovou.' : 'Skončil jsi u kroku '.$progress->step.' z '.$guide->step_count.'.' }}</div>
+    <div class="alert {{ $progress->done ? 'alert-success' : 'alert-primary' }} border-0">{{ $progress->done ? 'Tuhle montáž máš hotovou.' : 'Skončil jsi u kroku '.$progress->step.' z '.$guide->step_count.'.' }}</div>
   @endif
   <ol class="list-unstyled vstack gap-3">
     @foreach ($guide->steps as $i => $s)

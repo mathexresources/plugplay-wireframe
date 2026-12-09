@@ -1,6 +1,6 @@
 {{-- $id YouTube id, $title "název – autor", $url original link. Loads YouTube only after a click. --}}
 <figure class="mb-0">
-  <div class="pp-video ratio ratio-16x9 rounded overflow-hidden border border-2 border-dark bg-dark">
+  <div class="pp-video ratio ratio-16x9 rounded overflow-hidden border bg-dark">
     <button type="button" class="pp-video-play btn p-0 border-0 w-100 h-100" data-id="{{ $id }}" aria-label="Přehrát video: {{ $title ?: 'video z YouTube' }}"
       onclick="const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+this.dataset.id+'?autoplay=1&rel=0';f.title=this.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='w-100 h-100 border-0';this.replaceWith(f)">
       <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="" loading="lazy" class="w-100 h-100" style="object-fit:cover;opacity:.75">
