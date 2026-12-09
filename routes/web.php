@@ -89,6 +89,10 @@ Route::middleware('auth')->prefix('ucet')->name('account.')->group(function () {
 // ---------- administration ----------
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/produkty/{product}/fotky', [Admin\ProductImageController::class, 'store'])->whereNumber('product')->name('products.images.store');
+    Route::put('/produkty/{product}/fotky/{image}', [Admin\ProductImageController::class, 'update'])->whereNumber(['product', 'image'])->name('products.images.update');
+    Route::post('/produkty/{product}/fotky/{image}/posun', [Admin\ProductImageController::class, 'move'])->whereNumber(['product', 'image'])->name('products.images.move');
+    Route::delete('/produkty/{product}/fotky/{image}', [Admin\ProductImageController::class, 'destroy'])->whereNumber(['product', 'image'])->name('products.images.destroy');
     Route::resource('produkty', Admin\ProductController::class)->parameters(['produkty' => 'product'])->names('products')->except('show');
     Route::resource('kategorie', Admin\CategoryController::class)->parameters(['kategorie' => 'category'])->names('categories')->except('show');
     Route::resource('auta', Admin\CarModelController::class)->parameters(['auta' => 'carModel'])->names('cars')->except('show');

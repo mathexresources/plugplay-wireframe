@@ -22,13 +22,35 @@
 
   <div class="row g-4">
     <div class="col-lg-7">
-      @include('partials.img', ['p' => $product, 'class' => 'mb-2 border border-2 border-dark', 'style' => 'aspect-ratio:4/3'])
-      <div class="row g-2">
-        <div class="col-3"><div class="pp-img sm" style="aspect-ratio:1"><i class="bi bi-zoom-in"></i></div></div>
-        <div class="col-3"><div class="pp-img sm" style="aspect-ratio:1"><i class="bi bi-box-seam"></i></div></div>
-        <div class="col-3"><div class="pp-img sm" style="aspect-ratio:1"><i class="bi bi-plug"></i></div></div>
-        <div class="col-3">@if ($product->video_url)<a href="{{ $product->video_url }}" target="_blank" rel="noopener" class="pp-img sm text-decoration-none" style="aspect-ratio:1"><i class="bi bi-play-circle"></i></a>@else<div class="pp-img sm" style="aspect-ratio:1"><i class="bi bi-camera-video-off"></i></div>@endif</div>
+      @php
+        $shots = collect($product->image_url ? [['src' => $product->image_url, 'caption' => $product->name, 'ill' => false]] : [])
+          ->concat($product->images->map(fn ($i) => ['src' => $i->url, 'caption' => $i->caption ?: $product->name, 'ill' => $i->is_illustration]));
+      @endphp
+      <div id="pp-main-shot">
+        @if ($shots->isNotEmpty())
+          <div class="pp-img mb-1 border border-2 border-dark" style="aspect-ratio:4/3"><img src="{{ $shots[0]['src'] }}" alt="{{ $shots[0]['caption'] }}"></div>
+        @else
+          @include('partials.img', ['p' => $product, 'class' => 'mb-1 border border-2 border-dark', 'style' => 'aspect-ratio:4/3'])
+        @endif
       </div>
+      <div class="small text-secondary mb-2" id="pp-main-caption">@if ($shots->count() > 1){{ $shots[0]['caption'] }}@endif</div>
+      @if ($shots->count() > 1)
+        <div class="d-flex gap-2 flex-wrap" role="list" aria-label="Galerie">
+          @foreach ($shots as $sh)
+            <button type="button" role="listitem" class="pp-img sm p-0 border {{ $loop->first ? 'border-dark border-2' : '' }} pp-thumb" style="width:84px;aspect-ratio:1;min-height:0"
+              data-src="{{ $sh['src'] }}" data-caption="{{ $sh['caption'] }}{{ $sh['ill'] ? ' (ilustrace)' : '' }}" aria-label="Zobrazit: {{ $sh['caption'] }}"
+              onclick="const m=document.querySelector('#pp-main-shot img');if(m){m.src=this.dataset.src;m.alt=this.dataset.caption}document.getElementById('pp-main-caption').textContent=this.dataset.caption;document.querySelectorAll('.pp-thumb').forEach(b=>b.classList.remove('border-dark','border-2'));this.classList.add('border-dark','border-2')">
+              <img src="{{ $sh['src'] }}" alt="" loading="lazy">
+            </button>
+          @endforeach
+        </div>
+      @endif
+      @if ($product->youtube_id)
+        <h2 class="h6 mt-4"><i class="bi bi-camera-video"></i> Video z montáže</h2>
+        @include('partials.video', ['id' => $product->youtube_id, 'title' => $product->video_title, 'url' => $product->video_url])
+      @elseif ($product->video_url)
+        <a href="{{ $product->video_url }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm mt-3"><i class="bi bi-play-circle"></i> Video z montáže</a>
+      @endif
     </div>
 
     <div class="col-lg-5">

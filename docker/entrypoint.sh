@@ -18,6 +18,8 @@ php artisan storage:link >/dev/null 2>&1 || true
 php artisan migrate --force
 # první spuštění: naplnit ukázkovými daty
 php artisan plugplay:seed-if-empty
+# ilustrace a videa k produktům (jednou, jen do prázdných míst)
+php artisan plugplay:media || true
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 chown -R www-data:www-data storage database bootstrap/cache
 exec "$@"

@@ -66,6 +66,13 @@ E-maily (potvrzení objednávky, změna stavu, zapomenuté heslo) se neodesílaj
   návody (editor kroků), stránky, slevové kódy, doprava, platby, nastavení obchodu.
 * Zákazníci (detail, garáž, přidělení práv správce), moderace recenzí a fotek, zprávy z kontaktního formuláře.
 
+## Fotky, ilustrace a videa k produktům
+
+- **Galerie produktu:** v administraci produktu dole – fotku stačí v prohlížeči zkopírovat (pravé tlačítko → Kopírovat obrázek) a dát Ctrl+V, přetáhnout ji, nebo vložit adresu. Každá vložená fotka se hned nahraje.
+- **Fotky ke krokům návodu:** v úpravě návodu má každý krok vlastní pole pro fotku (Ctrl+V / přetažení / adresa).
+- **Ilustrace a videa:** `php artisan plugplay:media` doplní k návodům kreslené ilustrace kroků (`resources/media`, označené jako ilustrace), do galerií obrázek „kde se montuje“ a k produktům a návodům videa z YouTube od jiných autorů (s odkazem na originál). Vyplňuje jen prázdná místa, nahrané fotky nepřepíše. V Dockeru se spustí samo jednou při startu; znovu: `php artisan plugplay:media --force`.
+- Videa se načtou z YouTube (youtube-nocookie) až po kliknutí na přehrát.
+
 ## Struktura
 
 * `app/Http/Controllers` – obchod, `Admin/` – administrace (`CrudController` = společný základ pro číselníky)

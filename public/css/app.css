@@ -100,3 +100,6 @@ a.pp-chip:hover { border-color: var(--pp-ink); }
   .pp-hot .label { display: none; }
   .pp-blueprint { aspect-ratio: 4 / 3; }
 }
+.pp-thumb { cursor: pointer; }
+.pp-thumb:focus-visible { outline: 3px solid var(--bs-primary); outline-offset: 2px; }
+@media (max-width: 575.98px) { .pp-step-shot, .pp-step-shot .pp-img { width: 100% !important; } #krok-1 .d-flex, li[id^="krok-"] > .d-flex { flex-direction: column; } }

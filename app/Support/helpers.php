@@ -14,3 +14,13 @@ if (! function_exists('plural')) {
         return $n === 1 ? $one : ($n >= 2 && $n <= 4 ? $few : $many);
     }
 }
+
+if (! function_exists('youtube_id')) {
+    /** Video id from any common YouTube URL (watch, youtu.be, shorts, embed), else null. */
+    function youtube_id(?string $url): ?string
+    {
+        if (! $url) return null;
+        if (preg_match('~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $m)) return $m[1];
+        return null;
+    }
+}

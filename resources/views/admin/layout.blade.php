@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@yield('title', 'Administrace') | PlugPlay admin</title>
   <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
@@ -51,6 +52,7 @@
 </div>
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script>document.querySelectorAll('[data-confirm]').forEach(f => f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));</script>
+<script src="{{ asset('js/admin-images.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

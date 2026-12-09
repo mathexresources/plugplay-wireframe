@@ -91,7 +91,7 @@ abstract class CrudController extends Controller
             if ($type === 'image') { $rule = 'nullable|image|max:5120'; $rules[$f['name'].'_url'] = 'nullable|url:http,https|max:2048'; }
             if ($type === 'checkbox') continue;
             if ($type === 'multiselect') { $rules[$f['name']] = 'nullable|array'; continue; }
-            if ($type === 'steps') { $rules[$f['name']] = 'required|array|min:1'; $rules[$f['name'].'.*.title'] = 'required|string|max:160'; $rules[$f['name'].'.*.body'] = 'nullable|string|max:3000'; continue; }
+            if ($type === 'steps') { $rules[$f['name']] = 'required|array|min:1'; $rules[$f['name'].'.*.title'] = 'required|string|max:160'; $rules[$f['name'].'.*.body'] = 'nullable|string|max:3000'; $rules[$f['name'].'.*.image'] = 'nullable|string|max:255'; $rules[$f['name'].'.*.illustration'] = 'nullable'; $rules[$f['name'].'.*.image_file'] = 'nullable|image|max:5120'; $rules[$f['name'].'.*.image_url'] = 'nullable|url:http,https|max:2048'; continue; }
             if (isset($f['unique'])) $rule .= '|unique:'.$item->getTable().','.$f['name'].($item->exists ? ','.$item->getKey().','.$item->getKeyName() : '');
             $rules[$f['name']] = $rule;
         }
@@ -118,7 +118,7 @@ abstract class CrudController extends Controller
                 }
                 continue;
             }
-            if ($type === 'steps') { $item->$name = array_values(array_map(fn ($s) => ['title' => $s['title'], 'body' => $s['body'] ?? ''], $data[$name])); continue; }
+            if ($type === 'steps') { $item->$name = $this->saveSteps($request, $item->$name ?? [], $data[$name], $f['dir'] ?? 'guides'); continue; }
             if (($f['virtual'] ?? false)) continue;
             $item->$name = ($data[$name] ?? null) === '' ? null : ($data[$name] ?? null);
         }
@@ -126,6 +126,30 @@ abstract class CrudController extends Controller
         $item->save();
         foreach ($sync as $rel => $ids) $item->$rel()->sync($ids);
         $this->afterSave($request, $item);
+    }
+
+    /** Steps with an optional image each: keep (only an image the item already had), upload, or download from URL. */
+    protected function saveSteps(Request $request, array $old, array $input, string $dir): array
+    {
+        $known = collect($old)->pluck('image')->filter()->all();
+        $out = [];
+        foreach (array_values($input) as $i => $s) {
+            $step = ['title' => $s['title'], 'body' => $s['body'] ?? ''];
+            $keep = $s['image'] ?? null;
+            if ($keep && in_array($keep, $known, true)) { $step['image'] = $keep; if (! empty($s['illustration'])) $step['illustration'] = true; }
+            $file = $request->file("steps.$i.image_file");
+            if ($file) { $step['image'] = $file->store($dir, 'public'); unset($step['illustration']); }
+            elseif (! empty($s['image_url'])) {
+                $path = RemoteImage::download($s['image_url'], $dir);
+                if (! $path) throw ValidationException::withMessages(["steps.$i.image_url" => 'Obrázek ke kroku '.($i + 1).' se nepodařilo stáhnout.']);
+                $step['image'] = $path; unset($step['illustration']);
+            }
+            $out[] = $step;
+        }
+        // delete files no longer referenced
+        $used = collect($out)->pluck('image')->filter()->all();
+        foreach (array_diff($known, $used) as $gone) if (! str_starts_with($gone, 'media/')) Storage::disk('public')->delete($gone);
+        return $out;
     }
 
     protected function beforeSave(Request $request, Model $item): void {}

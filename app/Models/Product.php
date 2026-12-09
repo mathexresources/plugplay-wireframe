@@ -30,6 +30,16 @@ class Product extends Base
     public function tools() { return $this->belongsToMany(Tool::class); }
     public function guides() { return $this->hasMany(Guide::class); }
     public function reviews() { return $this->hasMany(Review::class); }
+    protected static function booted(): void
+    {
+        static::deleting(function (Product $p) {
+            foreach ($p->images as $img) if (! str_starts_with($img->path, 'media/')) \Illuminate\Support\Facades\Storage::disk('public')->delete($img->path);
+        });
+    }
+
+    public function images() { return $this->hasMany(ProductImage::class)->orderBy('sort')->orderBy('id'); }
+
+    public function getYoutubeIdAttribute(): ?string { return youtube_id($this->video_url); }
     public function approvedReviews() { return $this->hasMany(Review::class)->where('is_approved', true)->latest(); }
 
     public function fits(?CarModel $model): bool

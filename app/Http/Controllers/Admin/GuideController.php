@@ -37,8 +37,9 @@ class GuideController extends CrudController
             ['name' => 'car_model_id', 'label' => 'Auto', 'type' => 'select', 'rules' => 'nullable|exists:car_models,id', 'options' => ['' => '– obecný návod –'] + self::opts(CarModel::orderBy('brand')->get(), 'full_name'), 'col' => 6],
             ['name' => 'intro', 'label' => 'Úvod', 'type' => 'textarea', 'col' => 12],
             ['name' => 'video_minutes', 'label' => 'Délka videa (min)', 'type' => 'number', 'rules' => 'nullable|integer|min:0|max:255', 'col' => 3],
-            ['name' => 'video_url', 'label' => 'Odkaz na video', 'rules' => 'nullable|url|max:255', 'col' => 6],
-            ['name' => 'is_published', 'label' => 'Publikovat', 'type' => 'checkbox', 'default' => true, 'col' => 3],
+            ['name' => 'video_url', 'label' => 'Odkaz na video (YouTube)', 'rules' => 'nullable|url|max:255', 'col' => 4],
+            ['name' => 'video_title', 'label' => 'Název a autor videa', 'rules' => 'nullable|string|max:255', 'col' => 5],
+            ['name' => 'is_published', 'label' => 'Publikovat', 'type' => 'checkbox', 'default' => true, 'col' => 12],
             ['name' => 'steps', 'label' => 'Kroky', 'type' => 'steps', 'col' => 12],
         ];
     }

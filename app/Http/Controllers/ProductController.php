@@ -12,7 +12,7 @@ class ProductController extends Controller
     public function show(Request $request, string $slug)
     {
         $product = Product::active()->where('slug', $slug)
-            ->with(['category.parent', 'carModels', 'tools.product', 'guides', 'approvedReviews', 'zone'])->firstOrFail();
+            ->with(['category.parent', 'carModels', 'tools.product', 'guides', 'approvedReviews', 'zone', 'images'])->firstOrFail();
 
         $car = CarContext::model();
         $fits = $product->fits($car);
