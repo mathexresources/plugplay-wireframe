@@ -179,3 +179,5 @@ a.pp-chip:hover, button.pp-chip:hover { border-color: var(--pp-ink); }
   li[id^="krok-"] > .d-flex { flex-direction: column; }
 }
 .pp-picker-ic { width: 2.2rem; height: 2.2rem; border-radius: 10px; background: rgba(31, 111, 235, .1); color: var(--pp-accent); display: grid; place-items: center; }
+.pp-legal h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+.pp-legal table { font-size: .9rem; }

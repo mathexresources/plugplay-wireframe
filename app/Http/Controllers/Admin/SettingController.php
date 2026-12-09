@@ -17,6 +17,8 @@ class SettingController extends Controller
         'bank_account' => ['Číslo účtu (QR platba)', 'required|string|max:40'],
         'iban' => ['IBAN (QR platba)', 'required|string|max:34'],
         'company' => ['Provozovatel', 'nullable|string|max:120'],
+        'company_address' => ['Sídlo provozovatele', 'nullable|string|max:160'],
+        'company_ico' => ['IČO', 'nullable|string|max:40'],
     ];
 
     public function edit()

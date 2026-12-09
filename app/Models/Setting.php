@@ -19,7 +19,9 @@ class Setting extends Base
         'free_shipping_from' => '2500',
         'bank_account' => '123456789/0100',
         'iban' => 'CZ6501000000000123456789',
-        'company' => 'PlugPlay (školní projekt)',
+        'company' => 'PlugPlay.cz (fiktivní prodejce – školní projekt)',
+        'company_address' => 'Ukázková 1, 530 02 Pardubice',
+        'company_ico' => '00000000 (ukázkové)',
     ];
 
     public static function get(string $key): ?string

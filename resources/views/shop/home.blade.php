@@ -5,7 +5,7 @@
   <div class="container py-5">
     <div class="row g-5 align-items-center py-lg-4">
       <div class="col-lg-6">
-        <div class="pp-hero-badge mb-4"><i class="bi bi-mortarboard-fill"></i> <span><b>Tohle je školní projekt.</b> Vše funguje, ale nic se neprodává ani neplatí.</span></div>
+        <div class="pp-hero-badge mb-4"><i class="bi bi-mortarboard-fill"></i> <span><b>Tento e-shop není funkční, jedná se o školní projekt.</b> Objednávky se nevyřizují a nic se neplatí.</span></div>
         <h1 class="mb-4">Moderní výbava do&nbsp;staršího auta. <em>Zapojíš ji sám.</em></h1>
         <p class="lead mb-4">USB-C nabíjení, Bluetooth, parkovací senzory nebo automatická světla. Každý produkt jsme vyzkoušeli v konkrétním modelu a přidali k němu návod krok za krokem.</p>
 

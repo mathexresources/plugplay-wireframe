@@ -13,7 +13,7 @@
   @stack('head')
 </head>
 <body>
-<div class="pp-school text-center py-1 px-2"><i class="bi bi-mortarboard-fill"></i> <b>Školní projekt</b> – PlugPlay.cz není skutečný obchod, objednávky se nevyřizují a nic se neplatí.</div>
+<div class="pp-school text-center py-1 px-2"><i class="bi bi-mortarboard-fill"></i> <b>Tento e-shop není funkční, jedná se o školní projekt.</b> Objednávky se nevyřizují a nic se neplatí.</div>
 
 <header class="pp-header border-bottom sticky-lg-top">
   <div class="container py-2 d-flex flex-wrap align-items-center gap-3">
@@ -140,11 +140,11 @@
       </div>
       <div class="col-6 col-md-2"><b>Kontakt</b>
         <div>{{ \App\Models\Setting::get('shop_email') }}</div><div>{{ \App\Models\Setting::get('shop_hours') }}</div>
-        <div><a class="link-secondary" href="{{ route('contact') }}">Poradíme s výběrem</a></div>
+        <div><a class="link-secondary" href="{{ route('contact') }}">Kontaktní formulář</a></div>
       </div>
     </div>
     <div class="small text-secondary border-top mt-4 pt-3 d-flex flex-wrap justify-content-between gap-2">
-      <span>© {{ date('Y') }} PlugPlay.cz · školní projekt, nejde o skutečný e-shop</span>
+      <span>© {{ date('Y') }} {{ \App\Models\Setting::get('company') }} · {{ \App\Models\Setting::get('company_address') }} · IČO {{ \App\Models\Setting::get('company_ico') }}</span>
       <a class="link-secondary" href="{{ route('feed.heureka') }}">XML feed pro srovnávače</a>
     </div>
   </div>

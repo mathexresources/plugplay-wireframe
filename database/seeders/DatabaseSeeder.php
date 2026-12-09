@@ -245,14 +245,11 @@ class DatabaseSeeder extends Seeder
         Review::create(['product_id' => $wireless->id, 'author_name' => 'Karel', 'car_label' => 'VW Golf IV', 'rating' => 3, 'body' => 'Čekám na schválení – recenze pro ukázku moderace v administraci.', 'is_approved' => false]);
 
         // ---------- pages ----------
+        \App\Support\LegalPages::sync();
         $pages = [
-            ['Doprava a platba', 'doprava-a-platba', 'nakup', "<p>Zboží skladem odesíláme následující pracovní den. Vybírat můžeš ze Zásilkovny (výdejní místo nebo adresa) a osobního odběru.</p><p>Platit můžeš kartou online, QR platbou / převodem nebo na dobírku (+39 Kč). Nad 2 500 Kč máš dopravu zdarma.</p>"],
-            ['Vrácení a reklamace', 'vraceni-a-reklamace', 'nakup', "<p>Zboží můžeš do 30 dnů vrátit bez udání důvodu. Pokud nepasuje do auta, které jsi zadal, vrácení je zdarma.</p><p>Reklamaci vyřídíš přes kontaktní formulář nebo e-mail.</p>"],
-            ['Obchodní podmínky', 'obchodni-podminky', 'nakup', "<p><strong>Toto je školní projekt.</strong> Obchodní podmínky jsou pouze ukázkové a e-shop ve skutečnosti neprodává.</p><p>Odesláním objednávky kupující potvrzuje, že se seznámil s podmínkami…</p>"],
-            ['Ochrana osobních údajů', 'ochrana-osobnich-udaju', 'nakup', "<p>Osobní údaje zpracováváme jen pro vyřízení objednávky a vedení účtu. <strong>Školní projekt – nevyplňuj skutečné údaje.</strong></p>"],
             ['Jak ověřujeme kompatibilitu', 'jak-overujeme-kompatibilitu', 'poradna', "<p>Každý produkt nejdřív zapojíme do reálného auta. Kompatibilitu uvádíme jen u modelů, ve kterých jsme ho sami vyzkoušeli nebo kde nám montáž potvrdilo aspoň pět zákazníků.</p>"],
             ['Potřebné nářadí', 'potrebne-naradi', 'poradna', "<p>Na většinu upgradů stačí plochý šroubovák, plastové páčky a sada Torx bitů. Všechno najdeš v kategorii Nářadí.</p>"],
         ];
-        foreach ($pages as $i => [$t, $s, $g, $body]) Page::create(['title' => $t, 'slug' => $s, 'group' => $g, 'body' => $body, 'sort' => $i]);
+        foreach ($pages as $i => [$t, $s, $g, $body]) Page::firstOrCreate(['slug' => $s], ['title' => $t, 'group' => $g, 'body' => $body, 'sort' => $i]);
     }
 }
