@@ -1,5 +1,7 @@
 @extends('layouts.app')
-@section('title', $cat ? $cat->name.' do auta' : 'Katalog autoelektroniky')
+@php $catTitle = $cat ? (\Illuminate\Support\Str::contains($cat->name, 'auta') ? $cat->name : $cat->name.' do auta') : null; @endphp
+@section('title', $catTitle ?? 'Katalog autoelektroniky')
+@if ($cat?->description)@section('description', \Illuminate\Support\Str::limit($cat->description, 155))@endif
 @section('content')
 <div class="container py-4">
   <nav class="small mb-2" aria-label="Drobečková navigace">
@@ -16,7 +18,7 @@
   </nav>
 
   <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-    <h1 class="mb-0">{{ $cat ? $cat->name.' do auta' : 'Všechny produkty' }} <span class="text-secondary fs-5">{{ $products->total() }} {{ plural($products->total(), 'produkt', 'produkty', 'produktů') }}</span></h1>
+    <h1 class="mb-0">{{ $catTitle ?? 'Všechny produkty' }} <span class="text-secondary fs-5">{{ $products->total() }} {{ plural($products->total(), 'produkt', 'produkty', 'produktů') }}</span></h1>
     <a href="{{ route('home') }}#vyber-auta" class="small link-secondary"><i class="bi bi-signpost-split"></i> Nevíš, co vybrat? Zobraz produkty pro svoje auto →</a>
   </div>
 
