@@ -17,7 +17,7 @@
   $newOrders = \App\Models\Order::where('status', 'new')->count();
   $nav = [
     'Přehled' => [['admin.dashboard', 'bi-speedometer2', 'Přehled', null]],
-    'Prodej' => [['admin.orders.index', 'bi-receipt', 'Objednávky', $newOrders], ['admin.customers.index', 'bi-people', 'Zákazníci', null], ['admin.coupons.index', 'bi-ticket-perforated', 'Slevové kódy', null]],
+    'Prodej' => [['admin.orders.index', 'bi-receipt', 'Objednávky', $newOrders], ['admin.warehouse', 'bi-upc-scan', 'Sklad a expedice', null], ['admin.customers.index', 'bi-people', 'Zákazníci', null], ['admin.coupons.index', 'bi-ticket-perforated', 'Slevové kódy', null]],
     'Katalog' => [['admin.products.index', 'bi-box-seam', 'Produkty', null], ['admin.categories.index', 'bi-diagram-3', 'Kategorie', null], ['admin.bundles.index', 'bi-box2-heart', 'Sady', null], ['admin.cars.index', 'bi-car-front', 'Modely aut', null], ['admin.zones.index', 'bi-bullseye', 'Zóny auta', null], ['admin.tools.index', 'bi-tools', 'Nářadí', null]],
     'Obsah' => [['admin.guides.index', 'bi-book', 'Návody', null], ['admin.pages.index', 'bi-file-text', 'Stránky', null], ['admin.reviews.index', 'bi-star', 'Recenze', $pendingReviews], ['admin.showcases.index', 'bi-images', 'Před a po', $pendingShow], ['admin.messages.index', 'bi-envelope', 'Zprávy', $unread]],
     'Nastavení' => [['admin.shipping.index', 'bi-truck', 'Doprava', null], ['admin.payments.index', 'bi-credit-card', 'Platby', null], ['admin.settings', 'bi-gear', 'Obchod', null]],

@@ -6,7 +6,8 @@
   <h1 class="h3 mb-0">Objednávka #{{ $order->number }}</h1>
   <span class="badge fs-6 text-bg-{{ $order->status_color }}">{{ $order->status_label }}</span>
   <span class="badge fs-6 {{ $order->is_paid ? 'text-bg-success' : 'text-bg-light border' }}">{{ $order->is_paid ? 'zaplaceno' : 'nezaplaceno' }}</span>
-  <button class="btn btn-sm btn-outline-dark ms-auto" onclick="window.print()"><i class="bi bi-printer"></i> Tisk / dodací list</button>
+  <a class="btn btn-sm btn-dark ms-auto" href="{{ route('admin.orders.label', $order) }}" target="_blank"><i class="bi bi-upc"></i> Štítek na balík</a>
+  <button class="btn btn-sm btn-outline-dark" onclick="window.print()"><i class="bi bi-printer"></i> Tisk / dodací list</button>
 </div>
 <div class="small text-secondary mb-3">Vytvořena {{ $order->created_at->format('j. n. Y H:i') }}</div>
 <div class="row g-4">

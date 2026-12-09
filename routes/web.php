@@ -107,6 +107,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/objednavky', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::get('/objednavky/export', [Admin\OrderController::class, 'export'])->name('orders.export');
+    Route::get('/objednavky/{order}/stitek', [Admin\WarehouseController::class, 'label'])->name('orders.label');
+    Route::get('/sklad', [Admin\WarehouseController::class, 'index'])->name('warehouse');
+    Route::post('/sklad/sken', [Admin\WarehouseController::class, 'scan'])->name('warehouse.scan');
+    Route::post('/sklad/prijem', [Admin\WarehouseController::class, 'receive'])->name('warehouse.receive');
+    Route::get('/sklad/stitky-regal', [Admin\WarehouseController::class, 'shelfLabels'])->name('warehouse.shelf');
     Route::get('/objednavky/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
     Route::put('/objednavky/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::delete('/objednavky/{order}', [Admin\OrderController::class, 'destroy'])->name('orders.destroy');

@@ -52,8 +52,9 @@ class ProductController extends CrudController
     {
         $cats = Category::with('parent')->orderBy('sort')->get();
         return [
-            ['name' => 'name', 'label' => 'Název', 'rules' => 'required|string|max:160', 'col' => 8],
-            ['name' => 'sku', 'label' => 'Kód (SKU)', 'rules' => 'required|string|max:40', 'unique' => true, 'col' => 4],
+            ['name' => 'name', 'label' => 'Název', 'rules' => 'required|string|max:160', 'col' => 6],
+            ['name' => 'sku', 'label' => 'Kód (SKU)', 'rules' => 'required|string|max:40', 'unique' => true, 'col' => 3],
+            ['name' => 'ean', 'label' => 'EAN (čárový kód výrobce)', 'rules' => 'nullable|string|max:20', 'col' => 3],
             ['name' => 'slug', 'label' => 'URL (slug)', 'rules' => 'required|alpha_dash|max:160', 'unique' => true, 'col' => 6, 'help' => 'Nech prázdné a vytvoří se z názvu.'],
             ['name' => 'category_id', 'label' => 'Kategorie', 'type' => 'select', 'rules' => 'nullable|exists:categories,id', 'options' => ['' => '–'] + self::opts($cats, fn ($c) => ($c->parent ? $c->parent->name.' › ' : '').$c->name), 'col' => 3],
             ['name' => 'zone_id', 'label' => 'Část auta (zóna)', 'type' => 'select', 'rules' => 'nullable|exists:zones,id', 'options' => ['' => '–'] + self::opts(Zone::orderBy('sort')->get()), 'col' => 3],
