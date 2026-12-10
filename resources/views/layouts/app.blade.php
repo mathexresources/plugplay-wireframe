@@ -13,7 +13,7 @@
   @stack('head')
 </head>
 <body>
-<div class="pp-school text-center py-1 px-2"><i class="bi bi-mortarboard-fill"></i> <b>Tento e-shop není funkční, jedná se o školní projekt.</b> Objednávky se nevyřizují a nic se neplatí.</div>
+<div class="pp-school text-center py-1 px-2"><i class="bi bi-mortarboard-fill"></i> <b>Tento e-shop není funkční, jedná se o školní projekt.</b> Objednávky se nevyřizují a nic se neplatí. · <a href="{{ asset('docs/plugplay-prezentace.pdf') }}" target="_blank" class="link-dark fw-semibold"><i class="bi bi-file-earmark-pdf"></i> Prezentace projektu (PDF)</a></div>
 
 <header class="pp-header border-bottom sticky-lg-top">
   <div class="container py-2 d-flex flex-wrap align-items-center gap-3">
